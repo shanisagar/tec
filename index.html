@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2323308C'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23F4B23E'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Takshashila Education Consultancy","alternateName":"TEC","telephone":["+917388208899","+918318978873"],"email":"takshashilaeducation16@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Chetan Tower, 96/05, Chunniganj Chauraha, Chunni Ganj, Colonelganj","addressLocality":"Kanpur","addressRegion":"Uttar Pradesh","postalCode":"208001","addressCountry":"IN"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"12"}}
+{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Takshashila Education Consultancy","alternateName":"TEC","telephone":["+917388208899","+918318978873"],"email":"takshashilaeducation16@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Chetan Tower, 96/05, Chunniganj Chauraha, Chunni Ganj, Colonelganj","addressLocality":"Kanpur","addressRegion":"Uttar Pradesh","postalCode":"208001","addressCountry":"IN"},"openingHours":"Mo-Sa 10:00-18:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"12"}}
 </script>
 <style>
 :root{
@@ -255,7 +255,7 @@ footer{background:var(--lapis-deep);color:rgba(255,255,255,.7);padding:2.5rem 0;
       <div class="hero-meta">
         <div><strong>4.8 <span class="stars" aria-hidden="true">★★★★★</span></strong>12 Google reviews</div>
         <div><strong>1.7K+</strong>Facebook followers</div>
-        <div><strong>10 AM–6 PM</strong>Chunniganj, Kanpur</div>
+        <div><strong>Mon–Sat</strong>10 AM–6 PM, Chunniganj</div>
       </div>
     </div>
 
@@ -405,7 +405,7 @@ footer{background:var(--lapis-deep);color:rgba(255,255,255,.7);padding:2.5rem 0;
         <div><dt>Address</dt><dd>Chetan Tower, 96/05, Chunniganj Chauraha, Chunni Ganj, Colonelganj, Kanpur, Uttar Pradesh 208001<br><span style="color:rgba(255,255,255,.65)">Near MCS Honda</span></dd></div>
         <div><dt>Phone &amp; WhatsApp</dt><dd><a href="tel:+917388208899">+91 73882 08899</a> &nbsp;/&nbsp; <a href="tel:+918318978873">+91 83189 78873</a></dd></div>
         <div><dt>Email</dt><dd><a href="mailto:takshashilaeducation16@gmail.com">takshashilaeducation16@gmail.com</a></dd></div>
-        <div><dt>Hours</dt><dd>10 AM to 6 PM <span class="open-now" id="openNow"></span></dd></div>
+        <div><dt>Hours <span class="open-now" id="openNow"></span></dt><dd>Monday to Saturday: 10 AM – 6 PM<br>Sunday: please call before visiting<br><span style="color:rgba(255,255,255,.65);font-size:.92rem">Hours may differ on public holidays.</span></dd></div>
         <div style="display:flex;flex-wrap:wrap;gap:.7rem">
           <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&destination=Takshashila+Education+Consultancy+Chetan+Tower+Chunniganj+Kanpur" target="_blank" rel="noopener">Get directions</a>
           <a class="btn btn-ghost" href="tel:+917388208899">Call</a>
@@ -551,9 +551,11 @@ form.addEventListener("change", update);
   const el = document.getElementById("openNow");
   const ist = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kolkata"}));
   const h = ist.getHours() + ist.getMinutes()/60;
-  const open = h >= 10 && h < 18;
-  el.textContent = open ? "Open now" : "Closed now";
+  const sunday = ist.getDay() === 0;
+  const open = !sunday && h >= 10 && h < 18;
+  el.textContent = sunday ? "Call ahead today" : open ? "Open now" : "Closed now";
   el.style.background = open ? "#2e7d4f" : "rgba(255,255,255,.15)";
+  el.style.color = "#fff";
 })();
 
 // reveal
